@@ -1,15 +1,26 @@
-app = "your-dokploy-app"
-primary_region = "sin"
+# fly.toml app configuration file generated for dokploy-rc on 2026-05-14T16:33:25Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'dokploy-rc'
+primary_region = 'sin'
 
 [build]
-  builder = "paketobuildpacks/builder:base"
+  builder = 'paketobuildpacks/builder:base'
+
+[env]
+  NODE_ENV = 'production'
 
 [http_service]
-  internal_port = 3000
+  internal_port = 8080
   force_https = true
-  auto_stop_machines = true
+  auto_stop_machines = 'stop'
   auto_start_machines = true
   min_machines_running = 0
 
-[env]
-  NODE_ENV = "production"
+[[vm]]
+  memory = '1gb'
+  cpu_kind = 'shared'
+  cpus = 1
+  memory_mb = 32768
