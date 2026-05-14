@@ -1,0 +1,13 @@
+services:
+  - type: web
+    name: dokploy-dashboard
+    env: docker
+    dockerfilePath: ./Dockerfile  # Assumes you add a single-service Dockerfile
+    dockerCommand: npm run start  # Or from Dokploy's package.json
+    envVars:
+      - key: PORT
+        value: 3000
+      - key: NODE_ENV
+        value: production
+    plan: starter  # Or free for testing
+    autoDeploy: false  # Manual deploys recommended for self-host PaaS
